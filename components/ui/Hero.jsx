@@ -1,90 +1,117 @@
+"use client";
 import Link from "next/link";
-import { Button } from "./button";
-import { Download, Send } from "lucide-react";
-import Badges from "./Badges";
-import Image from 'next/image';
-
-import {
-  RiBriefcase4Fill,
-  RiTeamFill,
-  RiTodoFill,
-  RiArrowDownSLine,
-} from "react-icons/ri";
-
-import Socials from "./Socials";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 
 const Hero = () => {
+  const handleScrollToAbout = () => {
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="min-h-screen py-12 xl:py-24 xl:pt-28 bg-no-repeat bg-bottom bg-cover dark:bg-none">
-      <div className="container mx-auto">
-        <div className="flex justify-between gap-x-12">
-          <div className="flex max-w-[700px] flex-col justify-center mx-auto xl:mx-0 text-center xl:text-left">
-            <div className="text-sm uppercase font-semibold mb-4 text-primary tracking-[4px] hover:text-primary/80 transition-colors">
-              Full Stack Web Developer
-            </div>
-            <h1 className="h1 mb-6 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              Welcome! My name is <br />
-              CH MAHESH.
-            </h1>
-            <p className="subtitle max-w-[490px] mx-auto xl:mx-0 text-lg">
-              Brief description with insights into myself, and what I engage in
-              professionally.
-            </p>
-            {/* Buttons */}
-            <div className="flex flex-col gap-y-3 md:flex-row gap-x-4 mx-auto xl:mx-0 mb-12">
-              <Link href="/contact">
-                <Button className="gap-x-2 text-base font-medium hover:scale-105 transition-transform">
-                  Contact me <Send size={18} />
-                </Button>
-              </Link>
-              <Button variant="secondary" className="gap-x-2 bg-slate-800 text-white dark:bg-slate-700 hover:bg-slate-700 hover:scale-105 transition-all">
-                <Link href="https://drive.google.com/file/d/1u6kVbG21-ToRgGtXs8kJrIVUq5MUo7VH/view?usp=sharing" target="_blank" className="flex items-center gap-x-2">
-                  View CV <Download size={18} />
-                </Link>
-              </Button>
-            </div>
-            {/* Socials */}
-            <Socials
-              containerStyles="flex gap-x-6 mx-auto xl:mx-0"
-              iconsStyles="text-foreground text-[22px] hover:text-primary transition-all hover:scale-110"
-            />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Clean Blue & White Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-blue-100/30"></div>
+      
+      {/* Subtle Grid Pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 2px 2px, rgb(30,58,138) 2px, transparent 0)',
+          backgroundSize: '60px 60px'
+        }}
+      ></div>
+      
+      <div className="container-modern relative z-10">
+        <div className="text-center max-w-5xl mx-auto animate-fade-in">
+          
+          {/* Badge */}
+          <div className="inline-flex items-center px-4 py-2 bg-blue-50 text-blue-700 text-sm font-medium rounded-full mb-8 border border-blue-200">
+            <div className="w-2 h-2 bg-emerald-500 rounded-full mr-3 animate-pulse"></div>
+            Full Stack Developer & Educator
           </div>
-          <div className="hidden xl:flex relative">
-            {/* Badges */}
-            <Badges
-              containerStyles="absolute top-[24%] -left-[5rem] hover:scale-110 transition-transform bg-white/90 dark:bg-accent/90"
-              icon={<RiBriefcase4Fill className="text-primary" />}
-              endCountNum={1}
-              badgeText="Years of Experience"
-            />
-            <Badges
-              containerStyles="absolute top-[80%] -left-[1rem] hover:scale-110 transition-transform bg-white/90 dark:bg-accent/90"
-              icon={<RiTodoFill className="text-primary" />}
-              endCountNum={1}
-              endCountText="+"
-              badgeText="Finished Projects"
-            />
-            <Badges
-              containerStyles="absolute top-[55%] -right-8 hover:scale-110 transition-transform bg-white/90 dark:bg-accent/90"
-              icon={<RiTeamFill className="text-primary" />}
-              endCountNum={1}
-              endCountText="+"
-              badgeText="Happy Clients"
-            />
-            <div className="hidden xl:block relative">
-              <Image 
-                src="/hero/hero.png"
-                alt="Developer"
-                width={510}
-                height={462}
-                priority
-                className="hover:scale-105 transition-transform duration-500"
-              />
+          
+          {/* Main Heading */}
+          <h1 className="text-display-2xl text-blue-900 mb-8 leading-tight">
+            Teaching developers to{" "}
+            <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+              upskill themselves
+            </span>
+          </h1>
+          
+          {/* Subtitle */}
+          <p className="text-body-lg max-w-3xl mx-auto mb-12 text-gray-600">
+            I help aspiring developers become industry-ready full stack engineers through 
+            hands-on courses, production-level projects, and open source contributions.
+          </p>
+          
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold text-blue-900 mb-2">500+</div>
+              <div className="text-body-sm font-medium uppercase tracking-wide text-gray-600">Students Taught</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold text-blue-900 mb-2">50+</div>
+              <div className="text-body-sm font-medium uppercase tracking-wide text-gray-600">Projects Built</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold text-blue-900 mb-2">3+</div>
+              <div className="text-body-sm font-medium uppercase tracking-wide text-gray-600">Years Teaching</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold text-blue-900 mb-2">95%</div>
+              <div className="text-body-sm font-medium uppercase tracking-wide text-gray-600">Success Rate</div>
             </div>
           </div>
-        </div>
-        <div className="hidden md:flex absolute left-2/4 bottom-44 xl:bottom-12 animate-bounce">
-          <RiArrowDownSLine className="text-3xl text-primary hover:text-primary/80 transition-colors cursor-pointer" />
+          
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <Link 
+              href="/courses" 
+              className="btn-primary btn-lg group"
+            >
+              Explore Courses
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <button 
+              onClick={handleScrollToAbout}
+              className="btn-outline btn-lg"
+            >
+              Learn More About Me
+            </button>
+          </div>
+          
+          {/* Social Links */}
+          <div className="flex justify-center space-x-6">
+            <a 
+              href="mailto:chmahesh.dev@gmail.com" 
+              className="p-3 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors group"
+              aria-label="Email"
+            >
+              <Mail className="w-5 h-5 text-blue-600 group-hover:text-blue-700" />
+            </a>
+            <a 
+              href="https://github.com/mahe-gi" 
+              className="p-3 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors group"
+              aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github className="w-5 h-5 text-blue-600 group-hover:text-blue-700" />
+            </a>
+            <a 
+              href="https://linkedin.com/in/mahesh-ch" 
+              className="p-3 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors group"
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin className="w-5 h-5 text-blue-600 group-hover:text-blue-700" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

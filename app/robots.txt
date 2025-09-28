@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://techwithmahe.com/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1
