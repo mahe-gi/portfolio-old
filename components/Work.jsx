@@ -39,7 +39,7 @@ const projectData = [
   category: "next-js",
     name: "portfolio",
     description: "This Website made using react-js with beautiful ui/ux design",
-    link: "https://www.chmahesh.me/",
+    link: "https://www.Ch Mahesh.me/",
     github: "/https://github.com/mahe-gi/portfolio",
   },
   {

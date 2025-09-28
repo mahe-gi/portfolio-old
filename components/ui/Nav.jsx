@@ -1,38 +1,40 @@
 import Link from "next/link";
-import { useParams } from "next/navigation";
-
 import { usePathname } from "next/navigation";
 
-import { motion } from "framer-motion";
-
 const links = [
-  { path: "/", name: "home" },
-  { path: "/projects", name: "my projects" },
-  { path: "/contact", name: "contact" },
+  { path: "/", name: "Home" },
+  { path: "/#about", name: "About" },
+  { path: "/courses", name: "Courses" },
+  { path: "/projects", name: "Projects" },
+  { path: "/#contact", name: "Contact" },
 ];
 
 const Nav = ({ containerStyles, linkStyles, underlineStyles }) => {
-  const path = usePathname();
+  const pathname = usePathname();
+  
   return (
-    <nav className={`${containerStyles}`} role="navigation" aria-label="Main navigation">
+    <nav className={containerStyles} role="navigation" aria-label="Main navigation">
       {links.map((link, index) => {
+        const isActive = link.path === pathname || 
+          (link.path === "/" && pathname === "/") ||
+          (link.path.includes("#") && pathname === "/");
+        
         return (
           <Link
             href={link.path}
             key={index}
-            className={`capitalize ${linkStyles}`}
-            aria-current={link.path === path ? 'page' : undefined}
+            className={`${linkStyles} ${isActive ? 'text-blue-900' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
           >
-            {link.path === path && (
-              <motion.span
-                initial={{ y: "-100%" }}
-                animate={{ y: "0" }}
-                transition={{ type: "tween" }}
-                layoutId="underline"
-                className={`${underlineStyles}`}
-              />
-            )}
-            {link.name}
+            <span className="relative">
+              {link.name}
+              {isActive && underlineStyles && (
+                <span className={underlineStyles.replace('group-hover:scale-x-100', 'scale-x-100')} />
+              )}
+              {!isActive && underlineStyles && (
+                <span className={underlineStyles} />
+              )}
+            </span>
           </Link>
         );
       })}
